@@ -3,7 +3,7 @@ using ClassicalOrthogonalPolynomials: WeightedOPLayout
 using ClassicalOrthogonalPolynomials, FillArrays, LazyArrays, ArrayLayouts, QuasiArrays, InfiniteArrays, ContinuumArrays, LinearAlgebra, BandedMatrices,
         SpecialFunctions, HypergeometricFunctions, InfiniteLinearAlgebra
 
-import Base: getindex, axes, size, \, /, *, +, -, summary, show, ==, copy, sum, unsafe_getindex, convert, OneTo, diff
+import Base: getindex, axes, size, \, /, *, +, -, summary, show, ==, copy, sum, unsafe_getindex, convert, OneTo, diff, _all
 
 import ArrayLayouts: MemoryLayout, ldiv, diagonaldata, subdiagonaldata, supdiagonaldata
 import BandedMatrices: bandwidths, AbstractBandedMatrix, BandedLayout, _BandedMatrix
@@ -66,6 +66,8 @@ function ==(A::SemiclassicalJacobiWeight, B::SemiclassicalJacobiWeight)
         ((iszero(A.c) && iszero(B.c)) ||
          (A.t == B.t && A.c == B.c))
 end
+
+_all(::typeof(isone), w::SemiclassicalJacobiWeight, ::Colon) = iszero(w.a) && iszero(w.b) && iszero(w.c)
 
 function jacobiexpansion(w::SemiclassicalJacobiWeight{T}) where T
     t,a,b,c = w.t,w.a,w.b,w.c

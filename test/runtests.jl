@@ -57,6 +57,10 @@ end
     @test copy(w) == w
     @test jacobiexpansion(w) == w
     @test w == jacobiexpansion(w)
+    @test !all(isone, w)
+    @test all(isone, SemiclassicalJacobiWeight(2,0,0,0))
+    @test !all(isone, SemiclassicalJacobiWeight(2,0,0,1))
+    @test !all(isone, SemiclassicalJacobiWeight(2,1,0,0))
 end
 
 @testset "Evaluations and Type declaration" begin
